@@ -43,15 +43,17 @@ webChatClient: WebChatClient)
 }
 
 @scriptElem = {
-
-<script @{CSPNonce.attr}> window.isCUI = true; </script>
-<script @{CSPNonce.attr} src='@routes.Assets.versioned("javascripts/custom.js")'></script>
-<script @{CSPNonce.attr} src='@routes.Assets.versioned("javascripts/bundle.js")'></script>
-
-@if(!appConfig.performanceTest){
-@{webChatClient.loadRequiredElements()}
-@{webChatClient.loadHMRCChatSkinElement("popup")}
-}
+    @if(!appConfig.performanceTest){
+        @if(appConfig.useNiceCXone){
+            @{webChatClient.loadCXoneRequiredElements("webchat")}
+        }else{
+            <script @{CSPNonce.attr}> window.isCUI = true; </script>
+            <script @{CSPNonce.attr} src='@routes.Assets.versioned("javascripts/custom.js")'></script>
+            <script @{CSPNonce.attr} src='@routes.Assets.versioned("javascripts/bundle.js")'></script>
+            @{webChatClient.loadRequiredElements()}
+            @{webChatClient.loadHMRCChatSkinElement("popup")}
+        }
+    }
 }
 
 @govuk_wrapper(title = messages("wmr.adl.sa.repayment.title"),
