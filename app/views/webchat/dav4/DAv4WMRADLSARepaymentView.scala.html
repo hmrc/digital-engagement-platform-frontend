@@ -28,7 +28,10 @@ webChatClient: WebChatClient)
 
 @mainContent = {
 <h1 class="header-margin-top">@messages("wmr.adl.sa.repayment.title")</h1>
-
+@if(appConfig.useNiceCXone){
+<p>This is the space for new Nice background</p>
+}
+@if(!appConfig.useNiceCXone){
 <div class="opening-times">
     <p class="govuk-body govuk-!-font-weight-bold">@messages("global.opening.times.title")</p>
     <p>@messages("global.opening.times.8to6")</p>
@@ -40,6 +43,8 @@ webChatClient: WebChatClient)
 <p class="margin-top">@messages("global.text.link.contact.p1")
     <a class="govuk-link" id="return-link" href=@appConfig.contactHMRC>@messages("global.text.link.contact.hmrc.anchor")</a>
 </p>
+}
+
 }
 
 @scriptElem = {
