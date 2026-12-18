@@ -38,11 +38,7 @@ class DAv4WMRNIAbroadEUViewSpec extends ChatViewBehaviours with Matchers with An
       "EU application to pay National Insurance whilst abroad webchat",
       "contact HMRC",
       returnUrl,
-       Some(Seq(
-        "Opening times:",
-        "Monday to Friday, 8am to 6pm",
-        "Closed weekends and bank holidays."
-      )),
+       None,
       Some(Seq("HMRC_CIAPI_Fixed_1")),
       None
     )

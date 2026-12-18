@@ -38,11 +38,7 @@ class DAv4WMRADLSARepaymentViewSpec extends ChatViewBehaviours with Matchers wit
       "Agent Dedicated Line Self Assessment repayment webchat",
       "contact HMRC",
       returnUrl,
-       Some(Seq(
-        "Opening times:",
-        "Monday to Friday, 8am to 6pm",
-        "Closed weekends and bank holidays."
-      )),
+       None,
       Some(Seq("HMRC_CIAPI_Fixed_1")),
       None
     )
