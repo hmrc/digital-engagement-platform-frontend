@@ -38,7 +38,11 @@ class DAv4WMRNIA1CertViewSpec extends ChatViewBehaviours with Matchers with AnyW
       "National Insurance A1/S1 certificate webchat",
       "contact HMRC",
       returnUrl,
-       None,
+       Some(Seq(
+        "Opening times:",
+        "Monday to Friday, 8am to 6pm",
+        "Closed weekends and bank holidays."
+      )),
       Some(Seq("HMRC_CIAPI_Fixed_1")),
       None
     )
