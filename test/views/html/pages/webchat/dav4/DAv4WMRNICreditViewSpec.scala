@@ -38,11 +38,7 @@ class DAv4WMRNICreditViewSpec extends ChatViewBehaviours with Matchers with AnyW
       "National Insurance credit application webchat",
       "contact HMRC",
       returnUrl,
-       Some(Seq(
-        "Opening times:",
-        "Monday to Friday, 8am to 6pm",
-        "Closed weekends and bank holidays."
-      )),
+       None,
       Some(Seq("HMRC_CIAPI_Fixed_1")),
       None
     )
